@@ -332,6 +332,7 @@ Rows are keyed by pull request, not by a serial spec version: `| YYYY-MM-DD | #<
 
 | Date       | PR    | Changes                                                                                                                                                                                                                                                                                                                                                                                                |
 | ---------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-13 | #517 | Remove the retired vendored GAAI tree and guard against its return. |
 | 2026-11-05 | #515 | Unblock Collate Change Fragments on main: drop the stale in_review state from the #497 fragment for shipped DL-#425 |
 | 2026-11-05 | #513 | Register the requires_pinocchio pytest marker so pytest 9.2 accepts the CI -m expression |
 | 2026-11-05 | #502 | Constrain the right hand to the bar with a 6-D loop closure in forward dynamics |

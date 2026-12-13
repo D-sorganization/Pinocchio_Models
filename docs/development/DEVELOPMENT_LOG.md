@@ -189,6 +189,19 @@ reachable from any live state and `abandoned` from `parked`.
 
 ## Shipped (Last 90 Days)
 
+### DL-#517 · Remove the Retired Vendored GAAI Tree and Guard Against Its Return.
+
+- **State:** shipped
+- **Owner:** unassigned
+- **Issue:** #517
+- **Branch:** merged via #517
+- **PR:** #517
+- **Paths:** see #517
+- **Started:** 2026-12-13
+- **Last verified:** 2026-12-13 (`7e58a7a4`; collated from changes/517-remove-vendored-gaai.md)
+- **Summary:** Remove the retired vendored GAAI tree and guard against its return.
+- **Next step:** Shipped in PR #517.
+
 ### DL-#514 · Unblock Collate Change Fragments on Main: Drop the Stale in_Review State From the #497 Fragment for Shipped DL-#425
 
 - **State:** shipped
