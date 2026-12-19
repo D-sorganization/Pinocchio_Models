@@ -298,7 +298,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: 1
         run: |
           pip install -e ".[dev]"
-          pip install line_profiler==4.2.0
+          pip install line_profiler==5.1.0
 
       - name: Generate line_profiler report
         run: |

@@ -155,3 +155,28 @@ def test_ci_marker_expressions_use_registered_markers(
 
     assert expressions, "expected a -m marker expression in ci-standard.yml"
     assert used <= registered, f"unregistered markers: {sorted(used - registered)}"
+
+
+def test_ci_profiling_pins_python314_compatible_line_profiler() -> None:
+    """Profiling job must pin a line_profiler release with Python 3.14 wheels.
+
+    line_profiler==4.2.0 lacks cp314 wheels and its sdist setup.py fails on
+    Python 3.14 with ``AttributeError: 'Constant' object has no attribute 's'``.
+    """
+    import yaml  # noqa: PLC0415
+
+    workflow = yaml.safe_load(_CI_WORKFLOW.read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["profiling"]["steps"]
+    install_blocks = "\n".join(
+        step.get("run", "")
+        for step in steps
+        if step.get("name") == "Install profiling dependencies"
+    )
+
+    assert "line_profiler==4.2.0" not in install_blocks
+    match = re.search(r"line_profiler==(\d+)\.(\d+)", install_blocks)
+    assert match is not None, "expected pinned line_profiler==X.Y in profiling job"
+    major, minor = int(match.group(1)), int(match.group(2))
+    assert (major, minor) >= (5, 1), (
+        f"line_profiler=={major}.{minor} must be >= 5.1 for Python 3.14 wheel support"
+    )
